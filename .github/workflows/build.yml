@@ -125,9 +125,8 @@ jobs:
           sleep 5
       - name: 从 SSH session 复制 .config 到 runner 的 ImmortalWrt/
         run: |
-          if [ -f .config ]; then
-            cp .config ImmortalWrt/.config
-            echo ".config 已复制到 ImmortalWrt/"
+          if [ -f ImmortalWrt/.config ]; then
+            echo ".config 存在"
           else
             echo "ERROR: .config 不存在，请检查 SSH session"
             exit 1
